@@ -95,8 +95,8 @@ const Contact = () => {
       </div>
 
       <div className="max-w-6xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-10">
-        <div className="bg-white shadow rounded-xl p-8">
-          <h2 className='text-2xl font-semibold mb-6'>
+        <div className="bg-white shadow rounded-xl p-4 md:p-8">
+          <h2 className='text-[22px] md:text-2xl font-semibold mb-6'>
             Send us a message
           </h2>
 

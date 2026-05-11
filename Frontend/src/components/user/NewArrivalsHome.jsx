@@ -44,11 +44,17 @@ const NewArrivalsHome = () => {
             <p className='text-gray-400 mt-1 text-sm'>
               Discover our latest fashion collection
             </p>
+
+            <div className="mt-2 md:mt-4 flex items-center justify-center gap-2 lg:hidden">
+                        <div className="h-0.5 w-12 bg-gray-200 rounded-full" />
+                        <div className="h-0.75 w-8 bg-blue-500 rounded-full" />
+                        <div className="h-0.5 w-12 bg-gray-200 rounded-full" />
+                    </div>
           </div>
 
           <button
             onClick={() => navigate('/product/newarrival')}
-            className="hidden lg:block border px-5 py-2 rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300">
+            className="hidden lg:block border px-5 py-2 rounded-full bg-blue-500 text-white transition-all duration-300">
             View All
           </button>
 
@@ -130,7 +136,7 @@ const NewArrivalsHome = () => {
         <div className="lg:hidden mt-6 text-center">
           <button
             onClick={() => navigate('/product/newarrival')}
-            className="border px-5 py-2 rounded-full hover:bg-blue-500 hover:text-white transition">
+            className="border px-5 py-2 rounded-full bg-blue-500 text-white transition">
             View More
           </button>
         </div>

@@ -150,7 +150,7 @@ const Header = () => {
         <>
             <header className='bg-[#F8FAFC] shadow-sm sticky top-0 z-40'>
                 <div className="max-w-8xl mx-auto px-4 py-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                         <button
                             className='lg:hidden text-gray-700 p-1'
                             onClick={() => setMenuOpen(!menuOpen)}
@@ -179,7 +179,7 @@ const Header = () => {
                         <NavLink to="/contact" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>Contact</NavLink>
                     </nav>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3 lg:gap-4">
 
                         {/* Search — lg+ only */}
                         <div ref={searchRef} className="hidden lg:block relative">
@@ -322,7 +322,7 @@ const Header = () => {
                         </div>
 
                         {/* User — lg+ only */}
-                        <div className="hidden lg:block cursor-pointer" onClick={handleUserClick}>
+                        <div className="cursor-pointer" onClick={handleUserClick}>
                             {user ? (
                                 user?.profileImage?.url ? (
                                     <img

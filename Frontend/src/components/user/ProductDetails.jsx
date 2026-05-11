@@ -23,10 +23,11 @@ const ProductDetails = () => {
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
     const [isManufacturerOpen, setIsManufacturerOpen] = useState(false)
     const [sizeError, setSizeError] = useState("");
-    const [isZoomed, setIsZoomed] = useState(false)
+    const [isZoomed, setIsZoomed] = useState(false);
+    const [hasFetched, setHasFetched] = useState(false);
 
     useEffect(() => {
-        dispatch(fetchSingleProduct(id))
+        dispatch(fetchSingleProduct(id)).finally(() => setHasFetched(true))
         dispatch(getWishlist())
         dispatch(fetchCart())
     }, [id, dispatch]);
@@ -47,8 +48,22 @@ const ProductDetails = () => {
         setSizeError("")
     }
 
-    if (loading) return <p className="p-5">Loading...</p>;
-    if (!product) return (
+    if (loading || !hasFetched) return (
+        <div className="fixed inset-0 flex items-center justify-center bg-white">
+            <div className="flex flex-col items-center gap-4">
+                <div className="relative w-16 h-16">
+                    <div className="absolute inset-0 rounded-full border-4 border-blue-100"></div>
+                    <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-blue-500 border-r-blue-400 animate-spin"></div>
+                    <div className="absolute inset-2 rounded-full border-4 border-transparent border-t-blue-300 animate-spin" style={{ animationDuration: '1.5s', animationDirection: 'reverse' }}></div>
+                </div>
+                <p className="text-xs font-semibold text-blue-500 tracking-[0.3em] uppercase animate-pulse">
+                    Loading...
+                </p>
+            </div>
+        </div>
+    );
+
+    if (hasFetched && !loading && !product) return (
         <div className="max-w-7xl mx-auto px-4 py-20 text-center">
             <p className="text-gray-500 text-lg">No Product found..</p>
         </div>

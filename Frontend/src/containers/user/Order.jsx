@@ -148,7 +148,7 @@ const Order = () => {
           <div className="lg:col-span-3">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
               <div className="px-6 py-5 border-b border-gray-100 bg-linear-to-r from-gray-50 to-white flex items-center gap-3">
-                <div className="w-9 h-9 bg-black rounded-full flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 bg-blue-500 rounded-full flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                       d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -174,7 +174,7 @@ const Order = () => {
                           onClick={() => handleSelectAddress(addr._id)}
                           className={`flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all duration-200
                             ${selectedAddressId === addr._id && !showForm
-                              ? 'border-black bg-gray-50'
+                              ? 'border-blue-500 bg-gray-50'
                               : 'border-gray-100 hover:border-gray-300 bg-white'
                             }`}>
 
@@ -202,8 +202,8 @@ const Order = () => {
                     <button
                       type="button"
                       onClick={handleToggleForm}
-                      className="w-full mt-3 py-2.5 rounded-xl border-2 border-dashed border-gray-200 text-sm text-gray-500
-                        hover:border-black hover:text-black transition-all duration-200 flex items-center justify-center gap-2"
+                      className="w-full mt-3 py-2.5 rounded-xl border-2 border-dashed border-blue-600 text-sm text-gray-500
+                        hover:border-blue-500 hover:text-black transition-all duration-200 flex items-center justify-center gap-2"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         {showForm
@@ -300,7 +300,7 @@ const Order = () => {
           <div className="lg:col-span-2">
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden sticky top-24">
               <div className="px-5 py-4 border-b border-gray-100 bg-linear-to-r from-gray-50 to-white flex items-center gap-3">
-                <div className="w-9 h-9 bg-black rounded-full flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 bg-blue-500 rounded-full flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
                       d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -384,7 +384,7 @@ const Order = () => {
                     type='button'
                     onClick={handleContinue}
                     disabled={!canProceed || loading}
-                    className='w-full bg-linear-to-r from-black to-gray-800 text-white py-3.5 rounded-xl font-semibold hover:from-gray-800 hover:to-black transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2'>
+                    className='w-full bg-blue-500 to-gray-800 text-white py-3.5 rounded-xl font-semibold hover:bg-blue-600 hover:to-black transition-all duration-300 shadow-md hover:shadow-lg flex items-center justify-center gap-2 mt-2'>
                     {loading ? (
                       <span className="flex items-center gap-2">
                         <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">

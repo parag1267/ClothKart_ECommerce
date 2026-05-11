@@ -1,24 +1,20 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { NavLink } from 'react-router-dom';
+import { fetchCategories } from '../../features/categories/categoriesSlice';
+import { useDispatch, useSelector } from 'react-redux';
 
-const categories = [
-    {
-        id: 1,
-        name: "Men",
-        image:
-            "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1200&q=80",
-        link: "/category/men",
-    },
-    {
-        id: 2,
-        name: "Women",
-        image:
-            "https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=80",
-        link: "/category/women",
-    },
-];
 
 const ShopByCategory = () => {
+    const dispatch = useDispatch();
+
+    const { categories, loading } = useSelector(
+        (state) => state.category
+    );
+
+    useEffect(() => {
+        dispatch(fetchCategories());
+    }, [dispatch]);
+
     return (
         <section className='bg-gray-50 py-11 md:py-20'>
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,8 +36,8 @@ const ShopByCategory = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
                     {categories.map((category) => (
-                        <NavLink to="/men" key={category.id} className='group relative overflow-hidden rounded-xl md:rounded-2xl'>
-                            <img src={category.image} alt={category.name} className='h-75 sm:h-90 md:h-105 w-full object-cover transition duration-700 group-hover:scale-110' />
+                        <NavLink to={`/${category.name.toLowerCase()}`} key={category._id} className='group relative overflow-hidden rounded-xl md:rounded-2xl'>
+                            <img src={category.images?.url} alt={category.name} className='h-75 sm:h-90 md:h-105 w-full object-cover transition duration-700 group-hover:scale-110' />
 
                             <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition"></div>
 
